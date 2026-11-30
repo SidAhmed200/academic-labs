@@ -1,0 +1,8 @@
+.ipynb_checkpoints/
+__pycache__/
+*.cmo
+*.cmi
+_build/
+*.aux
+*.log
+*.out

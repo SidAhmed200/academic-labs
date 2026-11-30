@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="artisteAlgerien.xsl"?>
+<CD>
+    <artiste nom="FIRGANI mohamed Taher" ville="Constantine" no="1">
+        <site url="http://www.Mohamedfergani.dz"/>
+        <biographie>Ne a constantine, grand chanteur de malouf</biographie>
+    </artiste>
+    <artiste nom="ALHACHEMI GUARWABI" ville="Alger" no="2">
+        <site url="http://www.AlhachemiGUATWABI.dz"/>
+        <biographie>Ne a alger, grand chanteur de asimi</biographie>
+    </artiste>
+    <artiste nom="BENANI Hamdi" ville="Annaba" no="3">
+        <site url="http://www.BennaniHamedi.dz"/>
+        <biographie>Ne a Annaba, grand chanteur de malouf moderne</biographie>
+    </artiste>
+    <artiste nom="IDIR" ville="TIZI OUZOU" no="4">
+        <site url="http://www.IDIR.dz"/>
+        <biographie>Ne a TiziOuzou, grand chanteur de Kabyle</biographie>
+    </artiste>
+    <album annee="1957">
+        <titre>MALOUF constantinois</titre>
+        <ref-artiste ref="1"/>
+        <chansons>
+            <chanson>yanadim</chanson>
+            <chanson>layali sourour</chanson>
+        </chansons>
+    </album>
+    <album annee="1983">
+        <titre>ASIMI</titre>
+        <ref-artiste ref="2"/>
+        <chansons>
+            <chanson>GOULOU Liness</chanson>
+        </chansons>
+    </album>
+    <album annee="1964">
+        <titre>Religion</titre>
+        <ref-artiste ref="2"/>
+        <chansons>
+            <chanson>ADAM WA HAWA</chanson>
+            <chanson>YOUCEF</chanson>
+        </chansons>
+    </album>
+    <album annee="1986">
+        <titre>Malouf moderne</titre>
+        <ref-artiste ref="3"/>
+        <chansons>
+            <chanson>hama ya madani</chanson>
+            <chanson>bismellah</chanson>
+        </chansons>
+    </album>
+    <album annee="1999">
+        <titre>Malouf Annabi</titre>
+        <ref-artiste ref="3"/>
+        <chansons>
+            <chanson>Bilah Ya hammama</chanson>
+            <chanson>bismellah</chanson>
+        </chansons>
+    </album>
+    <album annee="2000">
+        <titre>KABYLE</titre>
+        <ref-artiste ref="4"/>
+        <chansons>
+            <chanson>i vava inouva</chanson>
+        </chansons>
+    </album>
+</CD>

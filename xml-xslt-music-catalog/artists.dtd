@@ -1,0 +1,28 @@
+<!ELEMENT CD (artiste+, album+)>
+<!ATTLIST CD
+  nom CDATA #IMPLIED>
+
+<!ELEMENT artiste (site, biographie)>
+<!ATTLIST artiste
+  no ID #REQUIRED
+  nom CDATA #REQUIRED
+  ville CDATA #REQUIRED>
+
+<!ELEMENT site EMPTY>
+<!ATTLIST site
+  url CDATA #REQUIRED>
+
+<!ELEMENT biographie (#PCDATA)>
+
+<!ELEMENT album (titre, ref-artiste, chansons)>
+<!ATTLIST album
+  annee CDATA #REQUIRED
+  reference ID #REQUIRED>
+
+<!ELEMENT titre (#PCDATA)>
+<!ELEMENT ref-artiste EMPTY>
+<!ATTLIST ref-artiste
+  ref IDREF #REQUIRED>
+
+<!ELEMENT chansons (chanson+)>
+<!ELEMENT chanson (#PCDATA)>

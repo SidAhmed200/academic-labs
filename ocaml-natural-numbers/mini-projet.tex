@@ -1,0 +1,659 @@
+\documentclass[a4paper,12pt]{article}
+
+% ===========================
+% PACKAGES
+% ===========================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{mdframed}     
+\usepackage{float}
+
+% ===========================
+% COULEURS
+% ===========================
+\definecolor{maincolor}{HTML}{003366}
+\definecolor{lightblue}{HTML}{E6EEF6}
+
+% ===========================
+% CONFIGURATION PAGE
+% ===========================
+\geometry{margin=2.5cm}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=maincolor,
+    urlcolor=maincolor
+}
+
+% ===========================
+% TITRES
+% ===========================
+\titleformat{\section}
+  {\Large\bfseries\color{maincolor}}
+  {\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{maincolor}}
+  {\thesubsection}{1em}{}
+
+% ===========================
+% STYLE CODE
+% ===========================
+\lstdefinestyle{ocamlstyle}{
+    language=ml,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    numbers=left,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{lightblue},
+    showstringspaces=false
+}
+
+% ===========================
+% HEADER
+% ===========================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{maincolor}\nouppercase{\leftmark}}
+\fancyhead[R]{\thepage}
+
+% ===========================
+% STYLE ENCADRÉ
+% ===========================
+\mdfdefinestyle{importantbox}{
+    backgroundcolor=lightblue,
+    linecolor=maincolor,
+    linewidth=1pt,
+    roundcorner=6pt,
+    leftmargin=10pt,
+    rightmargin=10pt,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+}
+
+% ===========================
+% DOCUMENT
+% ===========================
+
+\begin{document}
+
+% ---------------------------
+% PAGE DE GARDE
+% ---------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+
+    \includegraphics[width=4cm]{Logo-umbb-crsic.png}
+
+    \vspace{1cm}
+
+    {\Huge\bfseries\color{maincolor} Projet de Programmation Fonctionnelle\par}
+    \vspace{0.5cm}
+    {\LARGE\color{maincolor} Implémentation des Nombres Naturels en OCaml\par}
+
+    \vspace{2cm}
+
+    \begin{mdframed}[style=importantbox]
+        \centering
+        \large
+        \textbf{Nom et Prénom :} Mekiri Sid Ahmed \\[3pt]
+        \textbf{Matricule :} 222231410913 \\[3pt]
+        \textbf{Formation :} Master 1 - Génie Logiciel \\[3pt]
+        \textbf{Module :} Paradigme Fonctionnel \\[3pt]
+        \textbf{Année Académique :} 2025/2026
+    \end{mdframed}
+
+    \vfill
+    {\large Date de soumission : 06 Décembre 2025\par}
+\end{titlepage}
+
+\thispagestyle{empty}
+
+% ---------------------------
+% TABLE DES MATIÈRES
+% ---------------------------
+\tableofcontents
+\newpage
+
+% ---------------------------
+ INTRODUCTION
+% ============================
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Ce rapport présente une implémentation en OCaml des nombres naturels selon la définition inductive de Peano. L'objectif est de modéliser les nombres naturels sans utiliser le type \texttt{int} natif d'OCaml, et d'implémenter les opérations arithmétiques, les comparaisons, et les fonctions classiques sur ces nombres.
+
+Les questions abordées dans ce projet couvrent :
+\begin{enumerate}
+    \item La définition du type \texttt{nat} et les fonctions de conversion
+    \item Les opérations arithmétiques (addition, multiplication, puissance, soustraction)
+    \item Les fonctions de comparaison et de parité
+    \item Les fonctions classiques (division, factorielle, Fibonacci)
+    \item La récursion mutuelle
+    \item Les expressions arithmétiques et leur extension
+\end{enumerate}
+
+% ============================
+% QUESTION 1
+% ============================
+
+\section{Question 1 : Modélisation des Nombres Naturels}
+
+\subsection{Définition du type nat}
+
+Le type \texttt{nat} est défini inductivement selon les axiomes de Peano :
+
+\begin{lstlisting}[style=ocamlstyle]
+type nat = 
+  | Z              (* Zéro *)
+  | S of nat       (* Successeur d'un nombre naturel *)
+\end{lstlisting}
+
+\textbf{Explications théoriques :}
+\begin{itemize}
+    \item \texttt{Z} représente le nombre zéro
+    \item \texttt{S n} représente le successeur du nombre naturel \texttt{n}
+    \item Tout nombre naturel peut être construit en appliquant successivement le constructeur \texttt{S} à \texttt{Z}
+    \item Exemple : \texttt{3 = S (S (S Z))}
+\end{itemize}
+
+\subsection{Fonctions de conversion}
+
+\begin{lstlisting}[style=ocamlstyle]
+(* Conversion nat -> int *)
+let rec nat_to_int n =
+  match n with
+  | Z -> 0
+  | S n' -> 1 + nat_to_int n'
+
+(* Conversion int -> nat *)
+let rec int_to_nat i =
+  if i <= 0 then Z
+  else S (int_to_nat (i - 1))
+\end{lstlisting}
+
+\textbf{Remarques :}
+\begin{itemize}
+    \item \texttt{nat\_to\_int} est une fonction récursive qui parcourt la structure de \texttt{nat}
+    \item \texttt{int\_to\_nat} construit récursivement le nombre naturel correspondant
+    \item Pour les entiers négatifs, la fonction retourne \texttt{Z}
+\end{itemize}
+
+% ============================
+% QUESTION 2
+% ============================
+
+\section{Question 2 : Opérations Arithmétiques}
+
+\subsection{Implémentations de base}
+
+\begin{lstlisting}[style=ocamlstyle]
+(* Addition récursive simple *)
+let rec add a b =
+  match a with
+  | Z -> b
+  | S a' -> S (add a' b)
+
+(* Multiplication récursive simple *)
+let rec mult a b =
+  match a with
+  | Z -> Z
+  | S a' -> add b (mult a' b)
+
+(* Puissance *)
+let rec pow a b =
+  match b with
+  | Z -> S Z
+  | S b' -> mult a (pow a b')
+
+(* Soustraction (saturée à zéro) *)
+let rec sub a b =
+  match a, b with
+  | Z, _ -> Z
+  | a, Z -> a
+  | S a', S b' -> sub a' b'
+\end{lstlisting}
+
+\subsection{Versions récursives terminales}
+
+\begin{lstlisting}[style=ocamlstyle]
+(* Addition récursive terminale *)
+let add_tail a b =
+  let rec aux acc n =
+    match n with
+    | Z -> acc
+    | S n' -> aux (S acc) n'
+  in aux b a
+
+(* Multiplication récursive terminale *)
+let mult_tail a b =
+  let rec aux acc n =
+    match n with
+    | Z -> acc
+    | S n' -> aux (add acc b) n'
+  in aux Z a
+\end{lstlisting}
+
+\subsection{Comparaison et critique des versions}
+
+\subsubsection{Différences au niveau de l'exécution}
+
+\textbf{Pile d'appels :}
+\begin{itemize}
+    \item \textbf{Récursive simple} : Chaque appel récursif empile un nouveau contexte d'exécution. Pour \texttt{add(3, 2)} :
+    \begin{verbatim}
+    add(S(S(S Z)), S(S Z))
+    → S(add(S(S Z), S(S Z)))
+    → S(S(add(S Z, S(S Z))))
+    → S(S(S(add(Z, S(S Z)))))
+    → S(S(S(S(S Z))))
+    \end{verbatim}
+    
+    \item \textbf{Récursive terminale} : Le résultat est calculé progressivement dans l'accumulateur :
+    \begin{verbatim}
+    aux(S(S Z), S(S(S Z)))
+    → aux(S(S(S Z)), S(S Z))
+    → aux(S(S(S(S Z))), S Z)
+    → aux(S(S(S(S(S Z)))), Z)
+    → S(S(S(S(S Z))))
+    \end{verbatim}
+\end{itemize}
+
+\textbf{Efficacité :}
+\begin{table}[h]
+\centering
+\begin{tabular}{p{0.4\textwidth}p{0.55\textwidth}}
+\toprule
+\textbf{Récursive simple} & \textbf{Récursive terminale} \\
+\midrule
+Complexité spatiale : O(n) & Complexité spatiale : O(1) \\
+Risque de Stack Overflow & Pas de risque de débordement \\
+Lisibilité : excellente & Lisibilité : moyenne \\
+Optimisation : limitée & Optimisable en boucle (tail-call) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Quand utiliser chaque version ?}
+
+\begin{itemize}
+    \item \textbf{Préférer la récursive terminale quand :}
+    \begin{itemize}
+        \item On travaille avec de grandes valeurs (n > 10000)
+        \item La performance mémoire est critique
+        \item Le code est en production
+        \item La fonction est appelée fréquemment
+    \end{itemize}
+    
+    \item \textbf{Garder la récursive simple quand :}
+    \begin{itemize}
+        \item On travaille avec de petites valeurs
+        \item La lisibilité est prioritaire
+        \item C'est du code pédagogique
+        \item La définition mathématique est naturellement récursive
+    \end{itemize}
+\end{itemize}
+
+% ============================
+% QUESTION 3
+% ============================
+
+\section{Question 3 : Fonctions de Comparaison}
+
+\subsection{Implémentations}
+
+\begin{lstlisting}[style=ocamlstyle]
+(* Strictement inférieur *)
+let rec lt a b =
+  match a, b with
+  | Z, Z -> false
+  | Z, S _ -> true
+  | S _, Z -> false
+  | S a', S b' -> lt a' b'
+
+(* Inférieur ou égal *)
+let rec le a b =
+  match a, b with
+  | Z, _ -> true
+  | S _, Z -> false
+  | S a', S b' -> le a' b'
+
+(* Strictement supérieur *)
+let gt a b = lt b a
+
+(* Supérieur ou égal *)
+let ge a b = le b a
+
+(* Test de parité (version simple) *)
+let rec is_even n =
+  match n with
+  | Z -> true
+  | S Z -> false
+  | S (S n') -> is_even n'
+
+(* Test de parité (version négation) *)
+let is_odd n = not (is_even n)
+\end{lstlisting}
+
+\subsection{Analyse des implémentations}
+
+\textbf{Approche des comparaisons :}
+\begin{itemize}
+    \item Les fonctions \texttt{lt} et \texttt{le} sont implémentées directement par récursion structurelle
+    \item Les fonctions \texttt{gt} et \texttt{ge} sont définies en termes des précédentes
+    \item Cette approche minimise la duplication de code
+\end{itemize}
+
+\textbf{Parité :}
+\begin{itemize}
+    \item \texttt{is\_even} utilise la soustraction de 2 (S (S n'))
+    \item Alternative possible : récursion mutuelle (voir Question 5)
+    \item \texttt{is\_odd} est simplement la négation de \texttt{is\_even}
+\end{itemize}
+
+% ============================
+% QUESTION 4
+% ============================
+
+\section{Question 4 : Fonctions Classiques}
+
+\subsection{Implémentations}
+
+\begin{lstlisting}[style=ocamlstyle]
+(* Division entière *)
+let rec div_nat a b =
+  if lt a b then Z
+  else S (div_nat (sub a b) b)
+
+(* Reste de division *)
+let rec mod_nat a b =
+  if lt a b then a
+  else mod_nat (sub a b) b
+
+(* Factorielle *)
+let rec fact n =
+  match n with
+  | Z -> S Z
+  | S n' -> mult n (fact n')
+
+(* Fibonacci *)
+let rec fib n =
+  match n with
+  | Z -> Z
+  | S Z -> S Z
+  | S (S n' as prev) -> add (fib prev) (fib n')
+\end{lstlisting}
+
+\subsection{Analyse des algorithmes}
+
+\textbf{Division et modulo :}
+\begin{itemize}
+    \item Utilisent la soustraction répétée
+    \item Complexité : O(a/b) dans le pire cas
+    \item Note : Dans une implémentation réelle, il faudrait gérer la division par zéro
+\end{itemize}
+
+\textbf{Factorielle :}
+\begin{itemize}
+    \item Définition mathématique directe : $0! = 1$, $n! = n \times (n-1)!$
+    \item Complexité : O(n) multiplications
+\end{itemize}
+
+\textbf{Fibonacci :}
+\begin{itemize}
+    \item Implémentation récursive naïve
+    \item Complexité exponentielle : O($\phi^n$)
+    \item Pourrait être optimisée avec la mémoïsation ou une approche itérative
+\end{itemize}
+
+% ============================
+% QUESTION 5
+% ============================
+
+\section{Question 5 : Récursion Mutuelle}
+
+\subsection{Implémentation}
+
+\begin{lstlisting}[style=ocamlstyle]
+let rec even n =
+  match n with
+  | Z -> true
+  | S n' -> odd n'
+and odd n =
+  match n with
+  | Z -> false
+  | S n' -> even n'
+\end{lstlisting}
+
+\subsection{Avantages de la récursion mutuelle}
+
+\textbf{Élégance et naturalité :}
+\begin{itemize}
+    \item Reflète exactement la définition mathématique :
+    \begin{itemize}
+        \item 0 est pair
+        \item $n$ est pair si $n-1$ est impair
+        \item $n$ est impair si $n-1$ est pair
+    \end{itemize}
+\end{itemize}
+
+\textbf{Comparaison avec l'approche non-mutuelle :}
+\begin{table}[h]
+\centering
+\begin{tabular}{p{0.45\textwidth}p{0.45\textwidth}}
+\toprule
+\textbf{Récursion mutuelle (even/odd)} & \textbf{Approche simple (is\_even)} \\
+\midrule
+Alternance directe & Soustrait 2 répétitivement \\
+Plus proche de la logique humaine & Moins intuitive \\
+Pas de duplication de patterns & Traite 2 successeurs à la fois \\
+Code plus déclaratif & Code plus procédural \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Autres cas d'usage de la récursion mutuelle :}
+\begin{itemize}
+    \item \textbf{Arbres binaires alternés} : arbres et forêts qui s'appellent mutuellement
+    \item \textbf{Grammaires} : expressions et termes dans un parser
+    \item \textbf{Automates à états finis} : transitions entre états
+    \item \textbf{Évaluations mutuellement dépendantes} : dans les compilateurs
+\end{itemize}
+
+\textbf{Inconvénients potentiels :}
+\begin{itemize}
+    \item Moins performante (deux appels de fonction au lieu d'un)
+    \item Plus difficile à déboguer (flux d'exécution moins évident)
+    \item Le compilateur peut avoir du mal à optimiser
+\end{itemize}
+
+% ============================
+% QUESTION 6
+% ============================
+
+\section{Question 6 : Expressions Arithmétiques}
+
+\subsection{Type expr et évaluation}
+
+\begin{lstlisting}[style=ocamlstyle]
+type expr =
+  | Const of nat
+  | Add of expr * expr
+  | Mult of expr * expr
+  | Pow of expr * expr
+
+(* Expression (2+3)×(1+4) *)
+let exemple_expr = 
+  Mult (
+    Add (Const (S (S Z)), Const (S (S (S Z)))),
+    Add (Const (S Z), Const (S (S (S (S Z)))))
+  )
+
+(* Évaluation *)
+let rec eval e =
+  match e with
+  | Const n -> n
+  | Add (e1, e2) -> add (eval e1) (eval e2)
+  | Mult (e1, e2) -> mult (eval e1) (eval e2)
+  | Pow (e1, e2) -> pow (eval e1) (eval e2)
+\end{lstlisting}
+
+\subsection{Limites du type expr actuel}
+
+\textbf{Principales limitations :}
+\begin{enumerate}
+    \item \textbf{Opérations manquantes} :
+    \begin{itemize}
+        \item Pas de soustraction
+        \item Pas de division ou modulo
+        \item Pas de comparaisons dans les expressions
+    \end{itemize}
+    
+    \item \textbf{Pas de gestion d'erreurs} :
+    \begin{itemize}
+        \item Division par zéro non gérée
+        \item Pas de représentation des erreurs dans le type
+    \end{itemize}
+    
+    \item \textbf{Pas de variables} :
+    \begin{itemize}
+        \item Impossible de représenter des expressions paramétriques
+        \item Pas d'environnement de liaison
+    \end{itemize}
+    
+    \item \textbf{Évaluation stricte uniquement} :
+    \begin{itemize}
+        \item Toutes les sous-expressions sont toujours évaluées
+        \item Pas de court-circuit
+        \item Pas d'évaluation paresseuse
+    \end{itemize}
+    
+    \item \textbf{Pas d'optimisation} :
+    \begin{itemize}
+        \item Pas de simplification d'expressions
+        \item Pas de détection de patterns triviaux
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Extension pour inclure la soustraction}
+
+\begin{lstlisting}[style=ocamlstyle]
+type expr_extended =
+  | Const of nat
+  | Add of expr_extended * expr_extended
+  | Mult of expr_extended * expr_extended
+  | Pow of expr_extended * expr_extended
+  | Sub of expr_extended * expr_extended  (* Nouveau ! *)
+
+let rec eval_extended e =
+  match e with
+  | Const n -> n
+  | Add (e1, e2) -> add (eval_extended e1) (eval_extended e2)
+  | Mult (e1, e2) -> mult (eval_extended e1) (eval_extended e2)
+  | Pow (e1, e2) -> pow (eval_extended e1) (eval_extended e2)
+  | Sub (e1, e2) -> sub (eval_extended e1) (eval_extended e2)
+\end{lstlisting}
+
+\subsection{Autres extensions possibles}
+
+\textbf{1. Division et modulo avec gestion d'erreurs :}
+\begin{lstlisting}[style=ocamlstyle]
+type expr_result = Ok of nat | Error of string
+
+let rec eval_safe e =
+  match e with
+  | Div (e1, e2) ->
+      match eval_safe e1, eval_safe e2 with
+      | Ok v1, Ok v2 when eq v2 Z -> Error "Division par zéro"
+      | Ok v1, Ok v2 -> Ok (div_nat v1 v2)
+      | Error e, _ | _, Error e -> Error e
+\end{lstlisting}
+
+\textbf{2. Variables et environnement :}
+\begin{lstlisting}[style=ocamlstyle]
+type expr =
+  | Const of nat
+  | Var of string
+  | Add of expr * expr
+  | ...
+
+type env = (string * nat) list
+
+let rec eval_with_env e env =
+  match e with
+  | Var x -> List.assoc x env
+  | Const n -> n
+  | ...
+\end{lstlisting}
+
+\textbf{3. Expressions conditionnelles :}
+\begin{lstlisting}[style=ocamlstyle]
+type bool_expr =
+  | True | False
+  | Lt of expr * expr
+  | And of bool_expr * bool_expr
+
+type expr =
+  | ...
+  | If of bool_expr * expr * expr
+\end{lstlisting}
+
+\textbf{4. Let-bindings :}
+\begin{lstlisting}[style=ocamlstyle]
+type expr =
+  | ...
+  | Let of string * expr * expr
+
+let rec eval_with_env e env =
+  match e with
+  | Let (x, e1, e2) ->
+      let v1 = eval_with_env e1 env in
+      let new_env = (x, v1) :: env in
+      eval_with_env e2 new_env
+\end{lstlisting}
+
+% ============================
+% CONCLUSION
+% ============================
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+Ce projet a permis d'explorer plusieurs aspects importants de la programmation fonctionnelle en OCaml :
+
+\textbf{Principaux apprentissages :}
+\begin{enumerate}
+    \item \textbf{Types algébriques} : Modélisation élégante des structures mathématiques
+    \item \textbf{Récursion structurelle} : Traitement naturel des structures inductives
+    \item \textbf{Récursion terminale} : Optimisation des appels récursifs
+    \item \textbf{Récursion mutuelle} : Modélisation de définitions interdépendantes
+    \item \textbf{Compositionnalité} : Construction d'expressions complexes à partir de primitives
+\end{enumerate}
+
+\textbf{Perspectives d'amélioration :}
+\begin{itemize}
+    \item Ajouter la mémoïsation pour optimiser les fonctions récursives coûteuses
+    \item Implémenter un système de types pour les expressions avec variables
+    \item Ajouter l'évaluation paresseuse pour les expressions conditionnelles
+    \item Développer un pretty-printer pour afficher les expressions de manière lisible
+\end{itemize}
+
+Ce travail illustre comment la programmation fonctionnelle permet une modélisation directe et élégante des concepts mathématiques, tout en offrant des mécanismes pour optimiser et étendre ces modèles.
+
+\end{document}
